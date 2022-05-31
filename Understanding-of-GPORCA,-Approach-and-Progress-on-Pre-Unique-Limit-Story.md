@@ -296,3 +296,14 @@ ORCA Physical Plan:
 "
 ```
 
+By comparing the Postgres plan and ORCA plan, I understood that In the above plan, we should be having one more Limit before the "CPhysicalMotionHashDistribute HASHED: [ CScalarIdent "s" (10), nulls colocated ], opfamilies: (1977,1.0),   rows:1000   width:8  rebinds:1   cost:534.857095   origin: [Grp:22, GrpExpr:3]". In order to have the LIMIT there, Group-22 of the memo structure should have CPhysicalLimit as one of the group expressions. All the expressions in Group-22 are transformations of CLogicalGbAgg. So if we add a transformation(xform) rule from CLogicalGbAgg to Limit, we can get the Limit expression generated in Group-22. Once it is generated rest of the framework in place will take care of generating plan with a limit as it results in less cost as compared to the current plan.
+
+## Miscellaneous Learnings in Process
+* Debugging query flow from MDP files.
+* Learned about a few of guc options and their usage.
+* Setup and started using aliases(present in https://github.com/pivotal/gp-qpa-ci-infrastructure/tree/master/scripts) for building and installing Greenplum
+
+## Questions
+1. Why did we integrate Optimizer code into Greenplum code. By doing so, aren't we limiting the modularity of ORCA?
+2. Does ORCA cache and reuse the plan if the same query is submitted?
+
