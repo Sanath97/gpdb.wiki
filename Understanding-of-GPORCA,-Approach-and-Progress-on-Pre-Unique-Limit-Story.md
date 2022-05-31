@@ -6,7 +6,6 @@ Greenplum is a Massively parallel processing database, which means it performs a
 # GPORCA Architecture
 GPORCA is a standalone, modular query optimizer. It can be plugged in and used for any kind of MPP database and not just Greenplum. It uses Data Exchange Language(DXL) to communicate with the database it is connected to. Usage of this language makes the ORCA database independent. Any query submitted to the database is converted to DXL(by Query2DXL converter) which is further used by ORCA to optimize and generate the best DXL plan. This DXL plan is converted to a plan that the database understands(by DXL2Plan converter). These converters are the APIs the plugging in database should write to correctly work with ORCA. Along with Query2DXL and DXL2Plan converter database should also provide APIs to access Metadata as this Metadata is required to understand data distribution across segments to generate the best possible plan. 
 
-## Query Optimization Process
 
 # Progress on Pre-Unique Limit Story
 ## Understanding the Issue:
