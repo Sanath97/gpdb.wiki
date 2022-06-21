@@ -58,7 +58,7 @@ Since the issue is because of SplitGbAgg, I've made CXformAddLimitAfterSplitGbAg
 ### Issue - 2:
 Infinite bindings for inner LogicalGbAgg for one of the regression tests. Below is the query that's causing the issue.
 
-<details><summary>CLICK ME</summary>
+<details><summary>Query</summary>
 <p>
 
 ```sql
