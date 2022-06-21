@@ -16,7 +16,7 @@ CXForm is the base class for all the XForms. It has CXFormExploration and CXForm
 5. IsApplyOnce: If this function is overridden to return true, the XForm that overridden it will only be applied once, irrespective of alternatives being generated or not.
 
 ## Code Walk-through
-
+https://github.com/greenplum-db/gpdb/pull/13685/files
 
 ## Issues Faced and Resolved:
 ### Issue - 1:
