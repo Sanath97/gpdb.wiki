@@ -15,6 +15,9 @@ CXForm is the base class for all the XForms. It has CXFormExploration and CXForm
 4. FCompatible: This function is used to specify the compatibility of one XForm with other XForms. If two XForms are not compatible then even if pattern matches the new XForm will not be applied. 
 5. IsApplyOnce: If this function is overridden to return true, the XForm that overridden it will only be applied once, irrespective of alternatives being generated or not.
 
+## Code Walk-through
+
+
 ## Issues Faced and Resolved:
 ### Issue - 1:
 1. Infinite Binding of Expression because of SplitGbAgg and CXformAddLimitAfterSplitGbAgg: After applying new XForm(CXformAddLimitAfterSplitGbAgg), which is adding LocalLimit between Global and Local Logical Aggregates, Global Aggregate is being separated and splitted once again by SplitGbAgg XForm, and new XForm is applied to it. This resulted in Infinite bindings. 
