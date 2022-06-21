@@ -152,8 +152,8 @@ Replaced `CPatternTree` in `CLogicalGbAgg` with `CPatternLeaf` as we don't care 
 ## Issue of StreamingAggregate:
 When we split LogicalGbAggregate into local and global, there is a possibility that local LogicalAggregate could be a Streaming HashAggregate, pushing down limit to the top of Streaming HashAggregate might result in fewer rows than the requested number of rows as Streaming HashAgg generates duplicates. Streaming Aggregate is generated if there are a lot of DISTINCT values at the local hash aggregate level that the local in-Memory Hash table isn't sufficient to store all of them. And, if the given limit rows count is really huge, then, there is a high possibility that query picks some of the duplicates from the local level and redistributes them before applying the global aggregate. This could result in returning fewer number of rows than user requested even though there might be the requested number of DISTINCT values for the given aggregate.
 
-Learnings with the Story:
-* How does XForms work, and how to add one.
-* Adding regression and unit tests.
-* How to trigger, view and understand pipelines.
-* A little bit about Aggregates.
+### Learnings from the Story:
+1.   How does XForms work, and how to add one.
+1.   Adding regression and unit tests.
+1.   How to trigger, view and understand pipelines.
+1.   A little bit about Aggregates.
