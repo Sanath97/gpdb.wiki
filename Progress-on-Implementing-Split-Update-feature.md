@@ -37,6 +37,9 @@ Update on public.foo
  Optimizer: Postgres query optimizer
 ```
 
+## Difference between Inplace-Update and Split-Update
+Updates can be done using two mechanisms, Inplace and Split. Split-Update inorder to update a tuple, initially deletes the existing tuple and inserts the new modified tuple. Whereas, Inplace update does the update operation in-place without deleting and inserting a new version of row. Let us consider an example `Employees` table consisting of two columns: Location, Salary, and table is distributed by the `Location` column. Lets say we increased salary of all the employees by 5% and want to update the table with new salaries. Split-update inserts all new rows with updated salaries and deletes the old rows from the table. It then, re-distributes whole table inorder to satisfy the distribution property of the table. In this case even though we only updated salary(non-distributed) column split-update redistributes whole table which ends up placing the rows in the segments they were before distribution. This operation is not required for updates on non-distributed columns and consumes more time as compared to Inplace update operation. Moreover, Inplace update doesn't perform delete and insert to accomplish update operation which also makes it more efficient and faster.
+
 ## Progress so far:
 Primary intuition was to remove the `Split` node and all its children information that was added to every `update` query by the `CXformUpdate2DML` xform. 
 
