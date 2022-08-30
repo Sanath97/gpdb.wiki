@@ -57,7 +57,7 @@ From the above system, lets say employee with _EmpID_ 1 who is currently in _New
 
 Let's consider a case where all the employees irrespective of their location are given a 10% _Salary_ bonus by the company, that is updating a non-distribution column. Greenplum also uses a Split-Update mechanism here and performs the update similar to what it did in Usecase-1. There is one difference though, in this update Greenplum doesn't do a redistribution as it is not necessary because we are updating _Salary_, a non-distribution column. In Usecase-1 we used a Split-Update as we have to do a redistribution between them. There is no point in using two operations, Split and Update if we are not doing a redistribution. This is where an In-Place update comes into picture and we use the same for updating non-distribution columns. 
 
-**Benefits of an In-Place Update**:
+## Benefits of an In-Place Update
 1. Avoids duplication of tuples and passing them up the tree twice (Split - Result, Result - Update).
 2. Benefits from optimizations of real updates such as HOT chaining.
 3. Query plans are much simpler and easier to understand.
