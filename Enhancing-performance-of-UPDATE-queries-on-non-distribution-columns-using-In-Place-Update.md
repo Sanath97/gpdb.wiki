@@ -61,3 +61,28 @@ Let's consider a case where all the employees irrespective of their location are
 1. Avoids duplication of tuples and passing them up the tree twice (Split - Result, Result - Update).
 2. Benefits from optimizations of real updates such as HOT chaining.
 3. Query plans are much simpler and easier to understand.
+
+## Key Implementation highlights:
+Implementation of this feature required modifying various stages of query optimization. Below are the stages and key changes made in each stage.
+
+**Preprocessing**
+1. Added a Preprocessor function `ConvertSplitUpdateToInPlaceUpdate` in `CExpressionPreprocessor` to decide if the Update operator has to be proceeded with split update or in-place update based on the columns modified by the update operation.
+
+2. Added a parameter `m_fSplit` in `CLogicalUpdate` operator to determine operator's type: Split/In-Place.
+3. Added a parameter `m_fSplit` in `CLogicalDML` operator to determine operator's type: Split/In-Place.
+4. Added a parameter `m_fSplit` in `CPhysicalDML` operator to determine operator's type: Split/In-Place.
+
+**Exploration**
+
+5. Modified XForm `CxFormUpdate2DML` to add or ignore _Split_ to the final alternate expression depending on `m_fSplit` value from the `CLogicalUpdate` operator.
+6. Modified XForm `CxFormImplementDML` to pass along the `m_fSplit` value from the `CLogicalDML` to `CPhysicalDML` operator.
+
+7. As we added a new parameter in `CPhysicalDML`, also added a parameter `m_fSplit` in `CDXLPhysicalDML` operator to correspond to the DXL node of PhysicalDML.
+8. Modified `CParseHandlerPhysicalDML` to read and parse the newly added `m_fSplit` variable of CPhysicalDML operator.
+
+**Translation**
+
+9. Changed translator `CTranslatorExprToDXL` to include the split variable in the DXL representation of PhysicalDML operator.
+10. Changed translator `CTranslatorDXLToPlStmt` so that value of `isSplitUpdates` in the Planned Statement is not always true but reflects the actual value of split variable carried down using various operators.
+ 
+Along with above mentioned key changes, also changed minidump for a few existing queries and modified existing regression tests. To learn more about the code changes view this [Pull Request](https://github.com/greenplum-db/gpdb/pull/13889).  
