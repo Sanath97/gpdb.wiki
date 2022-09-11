@@ -66,23 +66,15 @@ Let's consider a case where all the employees irrespective of their location are
 Implementation of this feature required modifying various stages of query optimization. Below are the stages and key changes made in each stage.
 
 **Preprocessing**
-1. Added a Preprocessor function `ConvertSplitUpdateToInPlaceUpdate` in `CExpressionPreprocessor` to decide if the Update operator has to be proceeded with split update or in-place update based on the columns modified by the update operation.
 
-2. Added a parameter `m_fSplit` in `CLogicalUpdate` operator to determine operator's type: Split/In-Place.
-3. Added a parameter `m_fSplit` in `CLogicalDML` operator to determine operator's type: Split/In-Place.
-4. Added a parameter `m_fSplit` in `CPhysicalDML` operator to determine operator's type: Split/In-Place.
+In this stage, where we process the query expression tree generated from DXL, we introduced a new step that determines if the UPDATE operator have to be proceeded with a Split-Update or an In-Place Update depending on the columns being modified by the operation. Split-Update is chosen if any of the modified columns has a distribution column or a partition key. On contrary, In-Place update is chosen if all the modified columns are non-distribution columns and non-partition keys.
 
 **Exploration**
 
-5. Modified XForm `CxFormUpdate2DML` to add or ignore _Split_ to the final alternate expression depending on `m_fSplit` value from the `CLogicalUpdate` operator.
-6. Modified XForm `CxFormImplementDML` to pass along the `m_fSplit` value from the `CLogicalDML` to `CPhysicalDML` operator.
-
-7. As we added a new parameter in `CPhysicalDML`, also added a parameter `m_fSplit` in `CDXLPhysicalDML` operator to correspond to the DXL node of PhysicalDML.
-8. Modified `CParseHandlerPhysicalDML` to read and parse the newly added `m_fSplit` variable of CPhysicalDML operator.
+In this phase, we added the capability to generate query expression trees with and without Split expression depending on the type of mechanism chosen for the Update operation in the Preprocessing stage. 
 
 **Translation**
 
-9. Changed translator `CTranslatorExprToDXL` to include the split variable in the DXL representation of PhysicalDML operator.
-10. Changed translator `CTranslatorDXLToPlStmt` so that value of `isSplitUpdates` in the Planned Statement is not always true but reflects the actual value of split variable carried down using various operators.
+In the translation phase, we changed translators that convert Query Expression Tree to DXL, and DXL to Plan Statement. DXL and Plan Statement are different ways of Query representation in the intermediate stages of optimization process. Optimizer generates a Plan statement which is used by the executor for further execution. These changes in translators ensure that Query expression tree with or without Split is properly converted and represented in both DXL and Plan Statements and the intent is carried forward as expected.
  
-Along with above mentioned key changes, also changed minidump for a few existing queries and modified existing regression tests. To learn more about the code changes view this [Pull Request](https://github.com/greenplum-db/gpdb/pull/13889).  
+To learn more about the code changes view this [Pull Request](https://github.com/greenplum-db/gpdb/pull/13889).  
