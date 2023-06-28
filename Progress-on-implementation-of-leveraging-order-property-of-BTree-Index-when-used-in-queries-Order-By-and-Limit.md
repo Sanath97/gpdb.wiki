@@ -37,6 +37,7 @@ explain select * from foo order by b limit 1;
 ```
 
 Planner is using IndexScan instead of SeqScan used by ORCA and skipping the Sort operator therefore making use of btree index's ordering.
+Story: https://jira.eng.vmware.com/browse/GPQP-260
 
 ## Progress So far
 1. Observing that IndexScan getting picked for queries with an index column in predicate, I've seen that `CXformSelect2IndexGet` helping generate alternative and started off to write a similar xform for limit `CXformLimit2IndexGet`. Modified and Utilized one of the helper functions to generate LogicalIndexGet expression `PexprLogicalIndexGet` which also performs few checks to ensure if IndexScan is applicable based on the type of relation and type of index. Had to modify the helper because ORCA assumes IndexScan is only used if an indexed column is present in predicate. Also, because of this ORCA assumption, passed on a dummy predicate with const true. 
