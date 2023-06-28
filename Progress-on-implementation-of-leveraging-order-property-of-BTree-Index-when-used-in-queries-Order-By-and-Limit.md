@@ -1,7 +1,7 @@
 This page includes details on progress made so far in implementing feature of leveraging the order property of btree index when such a column is included as part of Order by in queries along with a limit.
 
 ## Feature
-Currently, ORCA doesn't consider order property of btree index when they are part of order by in queries with limit. Consider below table
+Currently, ORCA doesn't consider order property of btree index even when an indexed column is part of order by in queries with limit. Consider below table
 
 ```
 create table foo (a int, b int, c int) distributed by (a);
