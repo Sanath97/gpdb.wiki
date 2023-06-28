@@ -37,6 +37,7 @@ explain select * from foo order by b limit 1;
 ```
 
 Planner is using IndexScan instead of SeqScan used by ORCA and skipping the Sort operator therefore making use of btree index's ordering.
+
 Story: https://jira.eng.vmware.com/browse/GPQP-260
 
 ## Progress So far
