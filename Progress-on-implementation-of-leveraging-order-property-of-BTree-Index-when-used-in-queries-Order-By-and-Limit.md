@@ -49,17 +49,17 @@ Planner is using IndexScan instead of SeqScan used by ORCA and skipping the Sort
 
 5. Modified Xform to add IndexScan alternative only when columns in order by match prefix of any of the existing Index columns in that order. 
 
-### Code Changes:
+### Code Changes
 
 https://github.com/greenplum-db/gpdb/compare/main...Sanath97:gpdb:indexscan-for-orderby-on-btreeindex?expand=1
 
 
-## Remaining work:
+## Remaining work
 
 1. Need to test the latest changes after modifying XForm to properly including IndexScan alternative only when columns match with Index columns prefix.
 2. Run unit tests and Retrigger ICW pipeline. Fix issues if any come up.
 
-## Areas to Improve:
+## Areas to Improve
 1. Faced some difficulties initially to understand and trigger unit tests.
 2. Getting access to, setting up and running pipelines, fixing pipeline failures.
 3. Took time to triage an issue failed while writing code, figured it to be a memory leak issue caused because of missing an AddRef for one of the pointers.
